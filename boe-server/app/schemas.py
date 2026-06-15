@@ -75,3 +75,23 @@ class AlarmCheckResult(BaseModel):
     matches: List[AlarmMatch]
     summary: str
     processing_info: Dict[str, Any] = {}
+
+
+class ExtractRequest(BaseModel):
+    document_url: Optional[str] = None
+    ocr: bool = True
+
+
+class PageText(BaseModel):
+    page_number: int
+    text: str
+    char_count: int
+
+
+class ExtractResult(BaseModel):
+    document_title: str
+    total_pages: int
+    pages_with_text: int
+    pages: List[PageText]
+    full_text: str
+    processing_info: Dict[str, Any] = {}

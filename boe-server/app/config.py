@@ -1,3 +1,4 @@
+from typing import Optional
 from pydantic_settings import BaseSettings
 
 
@@ -7,6 +8,15 @@ class Settings(BaseSettings):
     chunk_size_chars: int = 6000
     chunk_overlap_pages: int = 1
     max_concurrent_llm_calls: int = 10
+
+    # OCR: páginas con menos de este número de chars se consideran rasterizadas
+    ocr_min_chars: int = 50
+
+    # AWS S3
+    aws_access_key_id: Optional[str] = None
+    aws_secret_access_key: Optional[str] = None
+    aws_region: Optional[str] = None
+    aws_s3_endpoint_url: Optional[str] = None  # para S3-compatible (MinIO, etc.)
 
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
 

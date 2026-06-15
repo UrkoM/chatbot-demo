@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.routers.summarize import router as summarize_router
 from app.routers.alarms import router as alarms_router
+from app.routers.extract import router as extract_router
 
 
 @asynccontextmanager
@@ -27,6 +28,7 @@ app.add_middleware(
 
 app.include_router(summarize_router, prefix="/api/v1", tags=["Summarization"])
 app.include_router(alarms_router, prefix="/api/v1", tags=["Alarms"])
+app.include_router(extract_router, prefix="/api/v1", tags=["Extraction"])
 
 
 @app.get("/health")

@@ -17,7 +17,7 @@ async def run_alarms_pipeline(
     alarms: list,
     context_length: int = 500,
 ) -> AlarmCheckResult:
-    pages, total_pages, title = extract_pages_from_pdf(pdf_bytes)
+    pages, total_pages, title = await extract_pages_from_pdf(pdf_bytes)
     chunks = create_chunks(pages)
 
     if not chunks:

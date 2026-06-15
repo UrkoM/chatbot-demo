@@ -18,7 +18,7 @@ async def run_summarize_pipeline(
     language: str = "es",
     include_entities: bool = True,
 ) -> DocumentSummary:
-    pages, total_pages, title = extract_pages_from_pdf(pdf_bytes)
+    pages, total_pages, title = await extract_pages_from_pdf(pdf_bytes)
     chunks = create_chunks(pages)
 
     if not chunks:
